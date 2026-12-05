@@ -26,3 +26,5 @@
 #languageSelect{font:inherit;font-size:12px;font-weight:700;max-width:110px;padding:6px 8px;border:1px solid #cbb58b;border-radius:8px;background:#fff7e6;color:#594235;cursor:pointer}
 html[lang=en] .card-section p,html[lang=en] .choice,html[lang=en] .wave-card small{overflow-wrap:anywhere}
 html[lang=en] .option-grid dd small{white-space:normal}
+
+.key.locked{background:#6e527e;position:relative}.key.locked:before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:6px;border:1.5px solid #6e527e;border-radius:4px}

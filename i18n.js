@@ -32,7 +32,7 @@ pairs(`
 손패 공격 카드 1장 버리고 3장 드로우 + 치즈 1|Discard 1 attack card, draw 3 + gain 1 cheese.
 언어 선택|Language
 냥냥 디펜스|Nyang Nyang Defense
-냥냥 디펜스 · v0.4.6|Nyang Nyang Defense · v0.4.6
+냥냥 디펜스 · v0.4.7|Nyang Nyang Defense · v0.4.7
 ♫ 배경음 켜짐|♫ Music on
 ♫ 배경음 꺼짐|♫ Music off
 ♪ 효과음 켜짐|♪ Sound on
@@ -49,13 +49,16 @@ pairs(`
 새로 시작|Start fresh
 라운드|Round
 누적 놓친 적|Total escaped
-무작위 도로 10칸이 배치됐어요. 도로를 추가하거나 제거해 입구와 출구를 연결하세요.|10 random road tiles are placed. Add or remove roads to connect the entrance and exit.
+무작위 고정 도로 10칸이 배치됐어요. 추가 도로로 입구와 출구를 연결하세요.|10 fixed random road tiles are placed. Connect the entrance and exit with additional roads.
 고양이 마을|Cat village
 선택 / 이동|Select / move
 도로 편집|Edit roads
 취소|Cancel
 빈 땅|Empty
 도로|Road
+고정 도로|Fixed road
+고정 도로는 제거할 수 없어요.|Fixed roads cannot be removed.
+이전 버전 저장은 도로 편집 규칙을 유지합니다. 새 게임부터 도로 10칸이 고정됩니다.|Legacy saves retain their road editing rules. Ten road tiles are fixed in new games.
 입구|Entrance
 출구|Exit
 ⏸ 일시정지|⏸ Pause
@@ -146,7 +149,7 @@ pairs(`
 2단계 · 무료 고양이 배치|Step 2 · Place free cats
 시작 도로 10칸을 활용해 1열 입구와 10열 출구를 상하좌우로 연결하세요.|Use the 10 starting road tiles to connect the entrance in column 1 and exit in column 10 orthogonally.
 빈 땅을 클릭해 무료 1츄르 고양이 6마리를 배치하세요.|Click empty tiles to place six free 1-Treat Cats.
-무작위 시작 도로를 클릭해 추가·제거할 수 있어요. 1열 입구와 10열 출구를 연결하세요. 출구는 1개만 가능해요.|Click to add or remove the random starting roads. Connect the entrance in column 1 and the exit in column 10. Only one exit is allowed.
+자물쇠가 표시된 도로는 고정됩니다. 추가 도로를 설치·제거하여 입구와 출구를 연결하세요.|Roads marked with a lock are fixed. Add or remove extra roads to connect the entrance and exit.
 빈 땅을 클릭하면 고양이 한 마리가 배치됩니다. 도로에는 놓을 수 없어요.|Click an empty tile to place a cat. Cats cannot be placed on roads.
 도로 편집 버튼으로 길을 설치·철거하고, 입구(왼쪽)와 출구(오른쪽)를 모두 연결하세요. 고양이는 선택 후 빈 땅을 클릭해 무료로 이동할 수 있어요.|Use Edit roads to add or remove tiles and connect the entrance (left) to the exit (right). Select a cat and click empty ground to move it for free.
 첫 전투가 끝나면 배치된 타워의 카드 5장을 뽑아요.|After the first battle, draw 5 cards from your placed towers.
@@ -158,7 +161,7 @@ pairs(`
 츄르는 다음 라운드로 이월되지만 남은 치즈는 사라져요. 2~50라운드 준비 시 치즈 2개를 새로 받아요. 준비 중 저장하거나 다음 라운드를 시작하세요.|Treats carry over, but unused cheese expires. Receive 2 cheese at the start of preparation for rounds 2–50. Save or start the next round when ready.
 1. 도로를 직접 설치하세요|1. Build your road
 2. 무료 고양이를 배치하세요|2. Place your free cats
-새 게임은 입구·출구를 포함한 무작위 도로 10칸에서 시작합니다. 도로를 편집해 두 지점을 연결하고 고양이 6마리가 들어갈 빈 땅을 남겨 주세요.|A new game starts with 10 random road tiles including the entrance and exit. Edit the road to connect both points and leave six empty tiles for your cats.
+새 게임은 입구·출구를 포함한 무작위 고정 도로 10칸에서 시작합니다. 추가 도로로 연결하고 고양이 6마리가 들어갈 빈 땅을 남겨 주세요.|A new game starts with 10 fixed random road tiles including the entrance and exit. Connect them with extra roads and leave six empty tiles for your cats.
 무료 1츄르 고양이 6마리 중 남은 고양이를 빈 타일에 배치하세요. 츄르와 치즈는 소모되지 않습니다.|Place the remaining free 1-Treat Cats on empty tiles. No treats or cheese are spent.
 빈 땅 6칸 이상 필요|At least 6 empty tiles required
 연결 완료!|Connected!
@@ -183,7 +186,7 @@ pairs(`
 도로 위에는 타워를 놓을 수 없어요.|Towers cannot be placed on roads.
 고양이를 이동했어요.|Cat moved.
 타워를 선택한 뒤 빈 타일을 클릭해 이동하세요.|Select a tower, then click an empty tile to move it.
-첫 도로는 1열 입구, 10열은 출구 1개입니다. 클릭으로 설치/철거하세요.|The entrance is in column 1; the single exit is in column 10. Click to add or remove roads.
+자물쇠 표시가 없는 도로만 설치·철거할 수 있어요.|Only unlocked road tiles can be added or removed.
 상점 전체를 무료로 교체했어요!|Shop refreshed for free!
 선택을 취소했어요.|Selection canceled.
 공격 우선순위를 변경했어요.|Target priority changed.
@@ -224,8 +227,8 @@ pairs(`
 새 진열 후보 부족|Not enough replacement options
 대상 부족|Not enough targets
 고양이 6마리로 마을을 지켜요! 도로를 직접 만들고 고양이를 배치해 자동 전투를 시작하세요.|Defend the village with six cats! Build your own road, place cats and start automatic battles.
-새 게임: 입구 1칸, 출구 1칸, 내부 도로 8칸이 무작위로 배치됩니다. 모든 도로를 편집할 수 있습니다. 입구와 출구를 연결하고 도로 완성 버튼을 누른 뒤 무료 1츄르 고양이 6마리를 배치합니다.|New game: One entrance, one exit and eight interior road tiles are randomly placed. All roads can be edited. Connect the endpoints, click Finish road, then place six free 1-Treat Cats.
-도로 편집: 클릭으로 도로를 설치하거나 철거합니다. 첫 도로는 1열에만 설치할 수 있고 자동으로 입구가 됩니다. 10열에 설치하는 도로는 자동 출구이며 1개만 가능합니다. 입구 타일 안의 적은 공격할 수 없습니다. 입구·출구도 클릭하여 제거 후 다시 설치할 수 있습니다.|Edit roads: Click to add or remove road tiles. The first road must be in column 1 and becomes the entrance. A road in column 10 becomes the single exit. Enemies on the entrance tile cannot be attacked. You may remove and relocate either endpoint.
+새 게임: 입구 1칸, 출구 1칸, 내부 도로 8칸이 무작위로 배치되며 게임 종료까지 고정됩니다. 추가 도로로 입구와 출구를 연결하고 도로 완성 버튼을 누른 뒤 무료 1츄르 고양이 6마리를 배치합니다.|New game: One entrance, one exit and eight interior road tiles are randomly placed and locked until the game ends. Connect the endpoints with extra roads, click Finish road, then place six free 1-Treat Cats.
+도로 편집: 자물쇠 표시가 없는 도로만 설치·철거할 수 있습니다. 새 게임의 입구와 출구는 고정됩니다. 입구 타일 안의 적은 공격할 수 없습니다. 이전 버전 저장은 기존 편집 규칙을 유지합니다.|Edit roads: Only unlocked road tiles can be added or removed. The entrance and exit are fixed in new games. Enemies on the entrance tile cannot be attacked. Legacy saves retain their original editing rules.
 선택/이동: 고양이를 클릭하고 빈 타일을 클릭합니다. 공격 우선순위도 설정할 수 있어요.|Select/move: Click a cat, then an empty tile. You may also set its targeting priority.
 라운드 종료: 카드 5장을 뽑고, 2~50라운드 준비 시 치즈 2개를 지급받습니다. 1츄르 카드는 무료로, 다른 재화 카드는 치즈 1개로 사용할 수 있어요.|End of round: Draw 5 cards and receive 2 cheese when preparing for rounds 2–50. 1-Treat cards are free; other economy cards cost 1 cheese.
 상점: 츄르과 치즈 1개를 지불하고 빈 타일에 즉시 설치합니다. 츄르은 이월되지만 치즈는 사라집니다. 5라운드마다(5~45라운드) 클리어 직후 준비 단계에서 상점을 1회 무료 전체 교체할 수 있으며 다음 전투 시작 시 미사용 기회는 사라집니다.|Shop: Pay treats and 1 cheese to place a tower immediately. Treats carry over, but cheese expires. After clearing every fifth round (5–45), you may refresh the whole shop once for free before the next battle. Unused refreshes expire.
