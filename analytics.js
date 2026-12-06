@@ -1,7 +1,7 @@
 /* Optional GA4 analytics. No Google script or events before explicit opt-in. */
 const GameAnalytics=(()=>{
 'use strict';
-const ID='G-QTD37LOFVQ', KEY='nyang-defense-analytics-consent-v1', VERSION='0.4.8', DAYS=180;
+const ID='G-QTD37LOFVQ', KEY='nyang-defense-analytics-consent-v1', VERSION='1.0.0', DAYS=180;
 const LIVE=location.protocol==='https:'&&location.hostname==='1445epdlffl-ai.github.io'&&/^\/Cotton-Punch(?:\/|$)/.test(location.pathname);
 const OFF='ga-disable-'+ID, denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
 const allowed={...denied,analytics_storage:'granted'};

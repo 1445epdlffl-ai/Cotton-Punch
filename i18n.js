@@ -43,7 +43,7 @@ pairs(`
 손패 공격 카드 1장 버리고 3장 드로우 + 치즈 1|Discard 1 attack card, draw 3 + gain 1 cheese.
 언어 선택|Language
 냥냥 디펜스|Nyang Nyang Defense
-냥냥 디펜스 · v0.4.8|Nyang Nyang Defense · v0.4.8
+냥냥 디펜스 · v1.0.0|Nyang Nyang Defense · v1.0.0
 ♫ 배경음 켜짐|♫ Music on
 ♫ 배경음 꺼짐|♫ Music off
 ♪ 효과음 켜짐|♪ Sound on
@@ -91,7 +91,7 @@ pairs(`
 첫 라운드 종료 후 개장합니다.|Opens after round 1.
 새 게임 시작|Start a new game
 닫기 ✕|Close ✕
-개발용 프로토타입 · 재화 11종 · 공격 17종 · 특수 34종 · 라운드 밸런스는 테스트용|Prototype · 11 economy · 17 attack · 34 special towers · Balance subject to testing
+Cotton Punch Studio · 재화 11종 · 공격 17종 · 특수 34종|Cotton Punch Studio · 11 economy · 17 attack · 34 special towers
 초보자 라운드 안내|Beginner round guide
 맵 편집 모드|Map editing mode
 10×10 게임 지도. 각 타일을 클릭하여 편집합니다.|10×10 game map. Click a tile to edit it.
@@ -511,6 +511,25 @@ pairs(`
 덱 전용 카드 #{{1}}|Off-field card #{{1}}
 덱 전용 · 필드 공격 없음|Deck only · no field attack
 다음 전투 한정 · 아군 타격마다 20% 확률로 츄르 1개 획득 · 사용 카드당 라운드 최대 5개|Next battle only · each allied hit has a 20% chance to grant 1 treat, up to 5 per played card per round.
+`);
+pairs(`
+50라운드까지 고양이 마을을 지키세요. 누적 10마리 또는 보스 1마리를 놓치면 패배합니다.|Defend the cat village through 50 rounds. Lose if 10 enemies or any boss escape.
+1. 도로 배치 및 첫 타워|1. Roads and starting towers
+고정 도로 10칸을 활용해 입구와 출구를 상하좌우로 연결하세요. 도로 완성 후 무료 고양이 6마리를 빈 땅에 배치하면 자동 전투를 시작할 수 있습니다. 적은 최단 경로로 이동합니다.|Connect the entrance and exit horizontally or vertically using the 10 fixed roads and extra road tiles. Finish the road, place six free cats on empty tiles, then start auto combat. Enemies take the shortest path.
+2. 츄르와 치즈|2. Treats and Cheese
+츄르: 재화 카드와 일부 특수 카드로 획득하며 다음 라운드로 이월됩니다.|Treats: Earn them from economy cards and certain special cards. Unused treats carry over.
+치즈: 2~50라운드 준비 시 2개 지급되며 일부 특수 카드로 추가 획득합니다. 남은 치즈는 전투 시작 시 사라집니다.|Cheese: Receive 2 during preparation for rounds 2–50 and earn more from certain special cards. Unused cheese disappears when battle begins.
+타워 구매: 표시된 츄르 가격과 치즈 1개가 필요합니다.|Tower purchases cost the listed treats plus 1 cheese.
+3. 카드의 종류|3. Card types
+1~49라운드 종료 후 다음 준비 단계에서 카드 5장을 뽑습니다.|Draw 5 cards in the next preparation phase after completing rounds 1–49.
+재화 11종|11 economy cards
+치즈 없이 사용하여 츄르 획득.|Play without cheese to earn treats.
+공격 17종|17 attack cards
+필드에서 자동 공격. 손패 사용 효과 없음.|Attack automatically on the field. No hand-play effect.
+특수 34종|34 special cards
+치즈·츄르 획득, 카드 뽑기, 강화 등. 표시된 사용 비용과 조건을 확인하세요.|Gain cheese or treats, draw cards, apply buffs and more. Check each card’s costs and conditions.
+자세한 공략은 공식 홈페이지에서 확인하세요.|Read the full guide on our official website.
+게임으로 돌아가기|Return to game
 `);
 const texts=new WeakMap(), attrs=new WeakMap();
 function localize(root=document.documentElement){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('script,style,svg,option[data-language]'))continue;const old=texts.get(n),original=old&&old.last===n.nodeValue?old.original:n.nodeValue,last=tr(original);if(n.nodeValue!==last)n.nodeValue=last;texts.set(n,{original,last});}

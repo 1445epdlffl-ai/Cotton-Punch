@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>냥냥 디펜스 · v0.4.8</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>냥냥 디펜스 · v1.0.0</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="mast"><div><span class="eyebrow">CAT & TREAT DEFENSE · PROTOTYPE v0.4.8</span><h1>냥냥 디펜스 <span>🐾</span></h1></div><div class="header-actions"><select id="languageSelect" aria-label="언어 선택"><option data-language value="ko">한국어</option><option data-language value="en">English</option></select><button id="musicBtn" class="sub" aria-pressed="true">♫ 배경음 켜짐</button><button id="sfxBtn" class="sub" aria-pressed="true">♪ 효과음 켜짐</button><button id="helpBtn" class="sub">게임 방법</button><button id="bookBtn" class="sub">타워 도감</button><button id="roundBtn" class="sub">라운드 정보</button><button id="analyticsBtn" class="sub" aria-controls="analyticsPanel">개인정보 설정</button><button id="newBtn" class="sub">새 게임</button></div></header>
+<header class="mast"><div><span class="eyebrow">CAT & TREAT DEFENSE · v1.0.0</span><h1>냥냥 디펜스 <span>🐾</span></h1></div><div class="header-actions"><select id="languageSelect" aria-label="언어 선택"><option data-language value="ko">한국어</option><option data-language value="en">English</option></select><button id="musicBtn" class="sub" aria-pressed="true">♫ 배경음 켜짐</button><button id="sfxBtn" class="sub" aria-pressed="true">♪ 효과음 켜짐</button><button id="helpBtn" class="sub">게임 방법</button><button id="bookBtn" class="sub">타워 도감</button><button id="roundBtn" class="sub">라운드 정보</button><button id="analyticsBtn" class="sub" aria-controls="analyticsPanel">개인정보 설정</button><button id="newBtn" class="sub">새 게임</button></div></header>
 <section id="analyticsPanel" class="analytics-panel" aria-label="선택적 게임 분석" hidden><div><h2>선택적 게임 분석</h2><p>게임 개선을 위해 Google Analytics로 라운드 결과, 카드 사용, 플레이 시간 등 선택적 통계를 수집할 수 있습니다. 허용하지 않아도 모든 게임 기능을 이용할 수 있습니다. 선택은 이 브라우저에 180일 저장되며 개인정보 설정에서 언제든 변경할 수 있습니다.</p><p><a href="https://cottonpunch.org/privacy-policy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a> · <strong id="analyticsState"></strong></p><p id="analyticsLocal" hidden>로컬 미리보기에서는 선택과 관계없이 분석 데이터를 전송하지 않습니다.</p></div><div class="analytics-actions"><button id="analyticsNo" class="sub">거부</button><button id="analyticsYes" class="sub">허용</button><button id="analyticsClose" class="sub">나중에 / 닫기</button></div></section>
 <section id="resume" class="resume" hidden><div><b>저장된 게임이 있어요!</b><p>저장된 준비 단계에서 이어서 진행할 수 있습니다.</p></div><button id="continueBtn">이어하기</button><button id="freshBtn" class="sub">새로 시작</button></section>
 <main id="game">
@@ -26,6 +26,6 @@
 <section id="result" class="panel result" hidden><h2 id="resultTitle"></h2><p id="resultText"></p><button id="restartBtn">새 게임 시작</button></section>
 </main>
 <dialog id="modal"><div class="panel-head"><h2 id="modalTitle"></h2><button id="closeModal" class="sub">닫기 ✕</button></div><div id="modalContent"></div></dialog>
-<footer>개발용 프로토타입 · 재화 11종 · 공격 17종 · 특수 34종 · 라운드 밸런스는 테스트용</footer>
+<footer>Cotton Punch Studio · 재화 11종 · 공격 17종 · 특수 34종</footer>
 <script src="i18n.js"></script><script src="engine.js"></script><script src="audio.js"></script><script src="enemy-art.js"></script><script src="analytics.js"></script><script src="game.js"></script>
 </body></html>
