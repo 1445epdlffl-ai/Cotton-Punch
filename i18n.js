@@ -7,6 +7,17 @@ const exact=new Map(), patterns=[];
 function add(ko,en){if(!ko.includes('{{')){exact.set(ko,en);return;}const parts=ko.split(/(\{\{\d+\}\})/),ids=[];const re=parts.map(p=>{const m=p.match(/^\{\{(\d+)\}\}$/);if(m){ids.push(Number(m[1]));return '(.+?)';}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('');patterns.push({re:new RegExp('^'+re+'$'),ids,en});}
 function pairs(data){for(const line of data.trim().split('\n')){const i=line.indexOf('|');if(i>0)add(line.slice(0,i),line.slice(i+1));}}
 pairs(`
+개인정보 설정|Privacy settings
+선택적 게임 분석|Optional game analytics
+게임 개선을 위해 Google Analytics로 라운드 결과, 카드 사용, 플레이 시간 등 선택적 통계를 수집할 수 있습니다. 허용하지 않아도 모든 게임 기능을 이용할 수 있습니다. 선택은 이 브라우저에 180일 저장되며 개인정보 설정에서 언제든 변경할 수 있습니다.|We use optional Google Analytics to improve the game by measuring round outcomes, card usage and play time. You can play every feature without accepting. Your choice is saved in this browser for 180 days and can be changed anytime in Privacy settings.
+개인정보처리방침|Privacy Policy
+분석 통계 허용|Analytics allowed
+분석 통계 거부|Analytics declined
+아직 선택하지 않음|No choice yet
+로컬 미리보기에서는 선택과 관계없이 분석 데이터를 전송하지 않습니다.|Local previews never send analytics, regardless of your choice.
+거부|Decline
+허용|Allow
+나중에 / 닫기|Later / Close
 순환형 특수 카드 27종은 치즈 회복, 추가 드로우, 덱 탐색 및 상점 교체를 연계합니다. 덱 탐색은 남은 덱에서만 가능하며 사용한 특수 카드와 이번에 구매한 특수 카드는 탐색 대상에서 제외됩니다. 치즈 획득은 표시된 사용 비용을 먼저 지불한 후 적용됩니다. 신규 교환 카드 5종은 손패 카드를 반환하고 남은 덱에서 재화 또는 공격 카드를 획득합니다. 반환한 카드는 즉시 다시 획득하지 않으며 필요한 카드가 부족하면 사용할 수 없습니다.|27 combo specials link cheese recovery, extra draws, deck searches and shop changes. Searches only use the remaining deck and exclude specials already played or bought this preparation phase. Cheese rewards are granted after paying the displayed play cost. Five new exchange cards return hand cards and draw economy or attack cards from the remaining deck. Returned cards are excluded from immediate rewards; insufficient targets prevent play.
 남은 덱 전체에서 카드 1장 선택 획득 + 치즈 1|Choose and draw 1 card from the entire remaining deck + gain 1 cheese.
 손패 2장 덱에 반환 후 3장 드로우 + 치즈 1|Return 2 hand cards to the deck, draw 3 + gain 1 cheese.
@@ -32,7 +43,7 @@ pairs(`
 손패 공격 카드 1장 버리고 3장 드로우 + 치즈 1|Discard 1 attack card, draw 3 + gain 1 cheese.
 언어 선택|Language
 냥냥 디펜스|Nyang Nyang Defense
-냥냥 디펜스 · v0.4.7|Nyang Nyang Defense · v0.4.7
+냥냥 디펜스 · v0.4.8|Nyang Nyang Defense · v0.4.8
 ♫ 배경음 켜짐|♫ Music on
 ♫ 배경음 꺼짐|♫ Music off
 ♪ 효과음 켜짐|♪ Sound on

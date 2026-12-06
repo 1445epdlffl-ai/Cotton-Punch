@@ -28,3 +28,6 @@ html[lang=en] .card-section p,html[lang=en] .choice,html[lang=en] .wave-card sma
 html[lang=en] .option-grid dd small{white-space:normal}
 
 .key.locked{background:#6e527e;position:relative}.key.locked:before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:6px;border:1.5px solid #6e527e;border-radius:4px}
+
+/* Optional, non-blocking consent banner. */
+.analytics-panel{max-width:1232px;margin:10px auto;padding:16px 20px;border:1px solid var(--border);border-radius:12px;background:var(--panel);display:flex;align-items:center;gap:20px;justify-content:space-between}.analytics-panel h2{font-size:17px;margin:0 0 6px}.analytics-panel p{margin:6px 0;line-height:1.55}.analytics-panel a{color:var(--green);text-decoration:underline}.analytics-actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}.analytics-actions button{min-width:76px}.analytics-panel #analyticsLocal{color:var(--muted)}@media(max-width:760px){.analytics-panel{margin:8px 12px;flex-direction:column;align-items:stretch;gap:8px}.analytics-actions{justify-content:flex-start}}
